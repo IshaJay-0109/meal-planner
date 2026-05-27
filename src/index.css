@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { font-family: 'Inter', system-ui, sans-serif; }
+  body {
+    @apply bg-orange-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+    min-height: 100dvh;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full; }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-card shadow-sm;
+  }
+  .btn-primary {
+    @apply bg-accent text-white font-semibold px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 px-4 py-2 rounded-lg hover:border-accent transition-colors;
+  }
+  .input-base {
+    @apply w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40 dark:text-gray-100;
+  }
+  .tab-active {
+    @apply text-accent border-b-2 border-accent font-semibold;
+  }
+  .tab-inactive {
+    @apply text-gray-500 dark:text-gray-400 border-b-2 border-transparent hover:text-gray-700 dark:hover:text-gray-200 transition-colors;
+  }
+  .category-lunchBox { @apply text-orange-600 dark:text-orange-400; }
+  .category-dinner   { @apply text-green-600 dark:text-green-400; }
+  .category-snack    { @apply text-purple-600 dark:text-purple-400; }
+}
+
+/* Smooth transitions */
+.fade-enter { animation: fadeIn 0.15s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Skeleton shimmer */
+.skeleton {
+  @apply bg-gray-200 dark:bg-gray-800 rounded animate-pulse;
+}
