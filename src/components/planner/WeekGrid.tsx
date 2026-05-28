@@ -42,10 +42,12 @@ export function WeekGrid() {
       </div>
 
       {/* Legend */}
-      <div className="flex gap-3 text-xs text-gray-400 dark:text-gray-600">
-        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-orange-200 dark:bg-orange-900/60 inline-block" /> Lunch box</span>
-        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-green-200 dark:bg-green-900/60 inline-block" /> Dinner</span>
-        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-purple-200 dark:bg-purple-900/60 inline-block" /> Snack</span>
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-400 dark:text-gray-600">
+        <span className="flex items-center gap-1"><span className="w-2 h-1.5 rounded-full bg-yellow-400 dark:bg-yellow-500 inline-block" /> Breakfast</span>
+        <span className="flex items-center gap-1"><span className="w-2 h-1.5 rounded-full bg-orange-400 dark:bg-orange-500 inline-block" /> Lunch box</span>
+        <span className="flex items-center gap-1"><span className="w-2 h-1.5 rounded-full bg-green-400 dark:bg-green-500 inline-block" /> Dinner</span>
+        <span className="flex items-center gap-1"><span className="w-2 h-1.5 rounded-full bg-purple-400 dark:bg-purple-500 inline-block" /> Snack</span>
+        <span className="flex items-center gap-1 ml-auto text-accent font-medium">•g = daily protein</span>
       </div>
 
       <DayEditModal date={editing} onClose={() => setEditing(null)} />

@@ -28,7 +28,7 @@ export function useShoppingAggregator(start: string, end: string) {
     for (const date of days) {
       const day = plan[date];
       if (!day) continue;
-      for (const slot of ['lunchBox', 'dinner', 'snack'] as const) {
+      for (const slot of ['breakfast', 'lunchBox', 'dinner', 'snack'] as const) {
         const slotData = day[slot];
         if (!slotData?.mealId) continue;
         const meal = meals.find((m) => m.id === slotData.mealId);

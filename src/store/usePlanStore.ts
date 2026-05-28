@@ -5,14 +5,14 @@ import type { DayPlan, MealSlot, WorkoutEntry } from '../types';
 interface PlanStore {
   plan: Record<string, DayPlan>;
   setDayPlan: (date: string, dayPlan: DayPlan) => void;
-  setSlot: (date: string, slot: 'lunchBox' | 'dinner' | 'snack', mealSlot: MealSlot) => void;
+  setSlot: (date: string, slot: 'breakfast' | 'lunchBox' | 'dinner' | 'snack', mealSlot: MealSlot) => void;
   setWorkout: (date: string, workout: WorkoutEntry | undefined) => void;
   clearDay: (date: string) => void;
   setPlan: (plan: Record<string, DayPlan>) => void;
 }
 
 function emptyDay(date: string): DayPlan {
-  return { date, lunchBox: {}, dinner: {}, snack: {} };
+  return { date, breakfast: {}, lunchBox: {}, dinner: {}, snack: {} };
 }
 
 export const usePlanStore = create<PlanStore>()(

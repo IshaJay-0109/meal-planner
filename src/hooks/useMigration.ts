@@ -69,6 +69,7 @@ export function useMigration() {
           const workout = data.workout as Record<string, unknown> | undefined;
           newPlan[date] = {
             date,
+            breakfast: {},
             lunchBox: {
               mealId: (lunch.plannedId as string) ?? (lunch.actualId as string) ?? undefined,
               customName: lunch.customName as string | undefined,

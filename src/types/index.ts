@@ -1,4 +1,4 @@
-export type MealCategory = 'lunchBox' | 'dinner' | 'snack';
+export type MealCategory = 'breakfast' | 'lunchBox' | 'dinner' | 'snack';
 export type ProteinSource = 'chicken' | 'paneer' | 'egg' | 'fish' | 'tofu' | 'lentils' | 'mixed';
 export type Difficulty = 'easy' | 'medium';
 export type WorkoutType = 'strength' | 'hiit' | 'cardio' | 'yoga' | 'rest' | 'other';
@@ -51,6 +51,7 @@ export interface WorkoutEntry {
 
 export interface DayPlan {
   date: string;
+  breakfast: MealSlot;
   lunchBox: MealSlot;
   dinner: MealSlot;
   snack: MealSlot;

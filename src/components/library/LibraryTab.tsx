@@ -24,6 +24,7 @@ export function LibraryTab() {
   }, [meals, search, filterCat, filterProtein, filterMaxPrep]);
 
   const byCategory = useMemo(() => ({
+    breakfast: filtered.filter((m) => m.category === 'breakfast'),
     lunchBox: filtered.filter((m) => m.category === 'lunchBox'),
     dinner: filtered.filter((m) => m.category === 'dinner'),
     snack: filtered.filter((m) => m.category === 'snack'),
@@ -41,6 +42,7 @@ export function LibraryTab() {
         />
         <select className="input-base w-auto" value={filterCat} onChange={(e) => setFilterCat(e.target.value as MealCategory | '')}>
           <option value="">All categories</option>
+          <option value="breakfast">Breakfast</option>
           <option value="lunchBox">Lunch Box</option>
           <option value="dinner">Dinner</option>
           <option value="snack">Snack</option>
@@ -62,9 +64,10 @@ export function LibraryTab() {
       </div>
 
       {/* Sections */}
-      {([['lunchBox', '🍱 Lunch Boxes', 'text-orange-600 dark:text-orange-400'],
-         ['dinner',   '🍽️ Dinners',     'text-green-600 dark:text-green-400'],
-         ['snack',    '⚡ Quick Snacks', 'text-purple-600 dark:text-purple-400']] as const).map(([cat, label, cls]) => {
+      {([['breakfast', '🌅 Breakfasts',   'text-yellow-600 dark:text-yellow-400'],
+         ['lunchBox',  '🍱 Lunch Boxes',  'text-orange-600 dark:text-orange-400'],
+         ['dinner',    '🍽️ Dinners',      'text-green-600 dark:text-green-400'],
+         ['snack',     '⚡ Quick Snacks', 'text-purple-600 dark:text-purple-400']] as const).map(([cat, label, cls]) => {
         const items = byCategory[cat];
         if (!items.length) return null;
         return (

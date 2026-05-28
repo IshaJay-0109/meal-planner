@@ -1,15 +1,17 @@
 import type { MealCategory } from '../../types';
 
 const CATEGORY_STYLES: Record<MealCategory, string> = {
-  lunchBox: 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
-  dinner:   'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
-  snack:    'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
+  breakfast: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300',
+  lunchBox:  'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300',
+  dinner:    'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+  snack:     'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300',
 };
 
 const CATEGORY_LABELS: Record<MealCategory, string> = {
-  lunchBox: 'Lunch Box',
-  dinner:   'Dinner',
-  snack:    'Snack',
+  breakfast: 'Breakfast',
+  lunchBox:  'Lunch Box',
+  dinner:    'Dinner',
+  snack:     'Snack',
 };
 
 export function CategoryPill({ category }: { category: MealCategory }) {

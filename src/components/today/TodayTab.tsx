@@ -15,11 +15,13 @@ export function TodayTab() {
   const [editing, setEditing] = useState(false);
 
   const day = plan[today];
+  const breakfastMeal = day?.breakfast?.mealId ? getMealById(day.breakfast.mealId) : undefined;
   const lunchMeal = day?.lunchBox?.mealId ? getMealById(day.lunchBox.mealId) : undefined;
   const dinnerMeal = day?.dinner?.mealId ? getMealById(day.dinner.mealId) : undefined;
   const snackMeal  = day?.snack?.mealId ? getMealById(day.snack.mealId) : undefined;
 
   const proteinToday =
+    (breakfastMeal?.proteinGrams ?? 0) +
     (lunchMeal?.proteinGrams ?? 0) +
     (dinnerMeal?.proteinGrams ?? 0) +
     (snackMeal?.proteinGrams ?? 0);
@@ -39,6 +41,13 @@ export function TodayTab() {
       </div>
 
       {/* Slots */}
+      <MealSlotCard
+        label="Breakfast"
+        category="breakfast"
+        slot={day?.breakfast ?? {}}
+        meal={breakfastMeal}
+        onEdit={() => setEditing(true)}
+      />
       <MealSlotCard
         label="Lunch Box"
         category="lunchBox"

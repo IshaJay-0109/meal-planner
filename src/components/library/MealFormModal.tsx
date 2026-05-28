@@ -85,6 +85,7 @@ export function MealFormModal({ open, onClose, editing }: Props) {
               <div>
                 <label className="text-xs text-gray-500 mb-1 block">Category</label>
                 <select className="input-base" value={form.category} onChange={(e) => f('category', e.target.value as MealCategory)}>
+                  <option value="breakfast">Breakfast</option>
                   <option value="lunchBox">Lunch Box</option>
                   <option value="dinner">Dinner</option>
                   <option value="snack">Snack</option>

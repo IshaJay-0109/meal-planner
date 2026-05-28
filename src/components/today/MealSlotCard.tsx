@@ -11,9 +11,10 @@ interface Props {
 }
 
 const SLOT_STYLES: Record<MealCategory, { border: string; bg: string; text: string }> = {
-  lunchBox: { border: 'border-orange-200 dark:border-orange-900/50', bg: 'bg-orange-50 dark:bg-orange-950/20', text: 'text-orange-600 dark:text-orange-400' },
-  dinner:   { border: 'border-green-200 dark:border-green-900/50',  bg: 'bg-green-50 dark:bg-green-950/20',  text: 'text-green-600 dark:text-green-400' },
-  snack:    { border: 'border-purple-200 dark:border-purple-900/50', bg: 'bg-purple-50 dark:bg-purple-950/20', text: 'text-purple-600 dark:text-purple-400' },
+  breakfast: { border: 'border-yellow-200 dark:border-yellow-900/50', bg: 'bg-yellow-50 dark:bg-yellow-950/20', text: 'text-yellow-600 dark:text-yellow-400' },
+  lunchBox:  { border: 'border-orange-200 dark:border-orange-900/50', bg: 'bg-orange-50 dark:bg-orange-950/20', text: 'text-orange-600 dark:text-orange-400' },
+  dinner:    { border: 'border-green-200 dark:border-green-900/50',   bg: 'bg-green-50 dark:bg-green-950/20',  text: 'text-green-600 dark:text-green-400' },
+  snack:     { border: 'border-purple-200 dark:border-purple-900/50', bg: 'bg-purple-50 dark:bg-purple-950/20', text: 'text-purple-600 dark:text-purple-400' },
 };
 
 export function MealSlotCard({ label, category, slot, meal, onEdit }: Props) {

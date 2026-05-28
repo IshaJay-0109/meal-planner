@@ -184,4 +184,45 @@ export const SEED_MEALS: Meal[] = [
   meal('s_10', 'Edamame with rock salt + lemon', 'snack', 'mixed', 13, 10, 'easy',
     ['rest', 'yoga', 'cardio'],
     ['frozen edamame 200g', 'rock salt pinch', 'lemon juice', 'chilli flakes optional']),
+
+  // ── Breakfast (10 new) ──────────────────────────────────────────
+  meal('b_01', 'Masala oats with vegetables', 'breakfast', 'mixed', 10, 10, 'easy',
+    ['rest', 'cardio', 'yoga'],
+    ['rolled oats 1 cup', 'onion', 'tomato', 'green chilli', 'mustard seeds', 'curry leaves', 'turmeric pinch', 'coriander leaves']),
+
+  meal('b_02', 'Moong dal cheela (savoury pancakes)', 'breakfast', 'lentils', 18, 15, 'easy',
+    ['strength', 'hiit', 'yoga'],
+    ['yellow moong dal 1 cup', 'ginger', 'green chilli', 'coriander leaves', 'cumin seeds', 'oil 1 tsp']),
+
+  meal('b_03', 'Egg white omelette with spinach', 'breakfast', 'egg', 22, 10, 'easy',
+    ['strength', 'hiit', 'cardio'],
+    ['egg whites 4', 'spinach handful', 'onion', 'tomato', 'green chilli', 'butter 1 tsp', 'pepper']),
+
+  meal('b_04', 'Poha (flattened rice) with peanuts', 'breakfast', 'mixed', 9, 15, 'easy',
+    ['rest', 'cardio', 'yoga'],
+    ['thick poha 2 cups', 'roasted peanuts 3 tbsp', 'onion', 'green chilli', 'mustard seeds', 'turmeric', 'curry leaves', 'lemon juice']),
+
+  meal('b_05', 'Upma with mixed vegetables', 'breakfast', 'mixed', 8, 15, 'easy',
+    ['rest', 'yoga', 'cardio'],
+    ['rava/semolina 1 cup', 'mixed vegetables 1 cup', 'mustard seeds', 'curry leaves', 'green chillies', 'ghee 1 tsp', 'cashews']),
+
+  meal('b_06', 'Whole egg scramble with multigrain toast', 'breakfast', 'egg', 26, 10, 'easy',
+    ['strength', 'hiit', 'cardio'],
+    ['eggs 3', 'multigrain bread 2 slices', 'butter 1 tsp', 'onion', 'capsicum', 'pepper', 'salt']),
+
+  meal('b_07', 'Idli with sambar + coconut chutney', 'breakfast', 'lentils', 12, 20, 'medium',
+    ['rest', 'yoga', 'cardio'],
+    ['idli batter 2 cups', 'toor dal 1/2 cup', 'tamarind', 'drumstick', 'tomatoes', 'coconut chutney', 'mustard seeds']),
+
+  meal('b_08', 'Greek yogurt parfait with granola + fruit', 'breakfast', 'mixed', 16, 5, 'easy',
+    ['rest', 'yoga', 'strength'],
+    ['greek yogurt 200g', 'granola 4 tbsp', 'banana 1', 'mixed berries handful', 'honey 1 tsp', 'chia seeds 1 tsp']),
+
+  meal('b_09', 'Besan (chickpea) chilla with green chutney', 'breakfast', 'lentils', 14, 12, 'easy',
+    ['strength', 'yoga', 'rest'],
+    ['chickpea flour 1 cup', 'onion', 'tomato', 'green chilli', 'coriander leaves', 'ajwain pinch', 'oil 1 tsp', 'green chutney']),
+
+  meal('b_10', 'Banana + peanut butter smoothie', 'breakfast', 'mixed', 15, 5, 'easy',
+    ['rest', 'cardio', 'hiit'],
+    ['banana 2', 'peanut butter 2 tbsp', 'milk 250ml', 'honey 1 tsp', 'cinnamon pinch', 'ice cubes']),
 ];

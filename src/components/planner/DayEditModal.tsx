@@ -22,12 +22,12 @@ const WORKOUT_TYPES: Array<{ id: WorkoutType; label: string; icon: string }> = [
 
 function SlotPicker({ label, slot, value, onChange, meals }: {
   label: string;
-  slot: 'lunchBox' | 'dinner' | 'snack';
+  slot: 'breakfast' | 'lunchBox' | 'dinner' | 'snack';
   value: MealSlot;
   onChange: (s: MealSlot) => void;
   meals: ReturnType<typeof useMealStore.getState>['meals'];
 }) {
-  const pool = meals.filter((m) => m.category === slot || (slot === 'lunchBox' && m.category === 'lunchBox'));
+  const pool = meals.filter((m) => m.category === slot);
   return (
     <div className="space-y-1.5">
       <label className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">{label}</label>
@@ -58,6 +58,7 @@ export function DayEditModal({ date, onClose }: Props) {
   const clearDay = usePlanStore((s) => s.clearDay);
   const toast = useToast();
 
+  const [breakfast, setBreakfast] = useState<MealSlot>({});
   const [lunchBox, setLunchBox] = useState<MealSlot>({});
   const [dinner, setDinner] = useState<MealSlot>({});
   const [snack, setSnack] = useState<MealSlot>({});
@@ -66,6 +67,7 @@ export function DayEditModal({ date, onClose }: Props) {
   useEffect(() => {
     if (!date) return;
     const day = plan[date];
+    setBreakfast(day?.breakfast ?? {});
     setLunchBox(day?.lunchBox ?? {});
     setDinner(day?.dinner ?? {});
     setSnack(day?.snack ?? {});
@@ -77,6 +79,7 @@ export function DayEditModal({ date, onClose }: Props) {
     const hasWorkout = !!(workout.type);
     const dayPlan: DayPlan = {
       date,
+      breakfast,
       lunchBox,
       dinner,
       snack,
@@ -99,6 +102,7 @@ export function DayEditModal({ date, onClose }: Props) {
               {formatKey(date, { weekday: 'long', month: 'long', day: 'numeric' })}
             </Dialog.Title>
 
+            <SlotPicker label="🌅 Breakfast" slot="breakfast" value={breakfast} onChange={setBreakfast} meals={meals} />
             <SlotPicker label="🍱 Lunch Box" slot="lunchBox" value={lunchBox} onChange={setLunchBox} meals={meals} />
             <SlotPicker label="🍽️ Dinner" slot="dinner" value={dinner} onChange={setDinner} meals={meals} />
             <SlotPicker label="⚡ Snack" slot="snack" value={snack} onChange={setSnack} meals={meals} />
