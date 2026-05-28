@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import type { DayPlan, MealSlot, WorkoutEntry, WorkoutType } from '../../types';
+import type { DayPlan, MealSlot, WorkoutEntry, WorkoutType, MealCategory } from '../../types';
 import { useMealStore } from '../../store/useMealStore';
 import { usePlanStore } from '../../store/usePlanStore';
 import { formatKey } from '../../utils/dateUtils';
@@ -20,6 +20,7 @@ const WORKOUT_TYPES: Array<{ id: WorkoutType; label: string; icon: string }> = [
   { id: 'other',    label: 'Other',    icon: '🏅' },
 ];
 
+
 function SlotPicker({ label, slot, value, onChange, meals }: {
   label: string;
   slot: 'breakfast' | 'lunchBox' | 'dinner' | 'snack';
@@ -34,25 +35,34 @@ function SlotPicker({ label, slot, value, onChange, meals }: {
       <select
         className="input-base"
         value={value.mealId ?? ''}
-        onChange={(e) => onChange({ ...value, mealId: e.target.value || undefined })}
+        onChange={(e) => onChange({ ...value, mealId: e.target.value || undefined, customName: undefined })}
       >
         <option value="">— not planned —</option>
         {pool.map((m) => (
           <option key={m.id} value={m.id}>{m.name} · {m.proteinGrams}g · {m.prepMins}min</option>
         ))}
       </select>
-      <input
-        className="input-base text-xs"
-        placeholder="Or type a custom meal name…"
-        value={value.customName ?? ''}
-        onChange={(e) => onChange({ ...value, customName: e.target.value || undefined })}
-      />
+      {/* Only show custom name input when no library meal is selected */}
+      {!value.mealId && (
+        <input
+          className="input-base text-xs"
+          placeholder="Or type a custom meal name…"
+          value={value.customName ?? ''}
+          onChange={(e) => onChange({ ...value, customName: e.target.value || undefined })}
+        />
+      )}
+      {value.customName && !value.mealId && (
+        <p className="text-[10px] text-amber-500 dark:text-amber-400 flex items-center gap-1">
+          ✨ Will be saved to your library automatically
+        </p>
+      )}
     </div>
   );
 }
 
 export function DayEditModal({ date, onClose }: Props) {
   const meals = useMealStore((s) => s.meals);
+  const addMeal = useMealStore((s) => s.addMeal);
   const plan = usePlanStore((s) => s.plan);
   const setDayPlan = usePlanStore((s) => s.setDayPlan);
   const clearDay = usePlanStore((s) => s.clearDay);
@@ -74,19 +84,69 @@ export function DayEditModal({ date, onClose }: Props) {
     setWorkout(day?.workout ?? {});
   }, [date, plan]);
 
+  /** Auto-promote a custom name → library entry, returns updated MealSlot */
+  function promoteCustomName(slot: MealSlot, category: MealCategory): MealSlot {
+    const name = slot.customName?.trim();
+    if (!name || slot.mealId) return slot;
+
+    // Reuse existing library entry if name matches (case-insensitive)
+    const existing = meals.find((m) => m.name.toLowerCase() === name.toLowerCase());
+    if (existing) {
+      return { mealId: existing.id, confirmedEaten: slot.confirmedEaten };
+    }
+
+    // Create a new minimal library entry
+    const newMeal = addMeal({
+      name,
+      category,
+      protein: 'mixed',
+      proteinGrams: 0,
+      prepMins: 0,
+      difficulty: 'easy',
+      bestFor: [],
+      ingredients: [],
+      recipeLinks: [],
+    });
+
+    return { mealId: newMeal.id, confirmedEaten: slot.confirmedEaten };
+  }
+
   function save() {
     if (!date) return;
+
+    // Promote any custom-named slots to library entries
+    const slotsIn = [
+      { data: breakfast, category: 'breakfast' as MealCategory, set: setBreakfast },
+      { data: lunchBox,  category: 'lunchBox'  as MealCategory, set: setLunchBox },
+      { data: dinner,    category: 'dinner'    as MealCategory, set: setDinner },
+      { data: snack,     category: 'snack'     as MealCategory, set: setSnack },
+    ];
+
+    const promoted: MealSlot[] = slotsIn.map(({ data, category }) =>
+      promoteCustomName(data, category)
+    );
+
+    const autoAdded = slotsIn.filter(({ data }) => data.customName && !data.mealId).length;
+
+    const [finalBreakfast, finalLunchBox, finalDinner, finalSnack] = promoted;
+
     const hasWorkout = !!(workout.type);
     const dayPlan: DayPlan = {
       date,
-      breakfast,
-      lunchBox,
-      dinner,
-      snack,
+      breakfast: finalBreakfast,
+      lunchBox:  finalLunchBox,
+      dinner:    finalDinner,
+      snack:     finalSnack,
       workout: hasWorkout ? (workout as WorkoutEntry) : undefined,
     };
+
     setDayPlan(date, dayPlan);
-    toast.show('Saved');
+
+    if (autoAdded > 0) {
+      toast.show(`Saved · ${autoAdded} new meal${autoAdded > 1 ? 's' : ''} added to library ✨`);
+    } else {
+      toast.show('Saved');
+    }
     onClose();
   }
 

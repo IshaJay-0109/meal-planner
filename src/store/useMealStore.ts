@@ -5,7 +5,7 @@ import { SEED_MEALS } from '../constants/seedMeals';
 
 interface MealStore {
   meals: Meal[];
-  addMeal: (meal: Omit<Meal, 'id' | 'createdAt' | 'updatedAt'>) => void;
+  addMeal: (meal: Omit<Meal, 'id' | 'createdAt' | 'updatedAt'>) => Meal;
   updateMeal: (id: string, patch: Partial<Meal>) => void;
   deleteMeal: (id: string) => void;
   getMealById: (id: string) => Meal | undefined;
@@ -24,6 +24,7 @@ export const useMealStore = create<MealStore>()(
         const now = Date.now();
         const meal: Meal = { ...partial, id: uid(), createdAt: now, updatedAt: now } as Meal;
         set((s) => ({ meals: [...s.meals, meal] }));
+        return meal;
       },
       updateMeal: (id, patch) => {
         set((s) => ({
